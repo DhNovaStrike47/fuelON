@@ -1,22 +1,41 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+const linkClass = ({ isActive }) =>
+  `px-3 py-1.5 rounded-full text-sm transition ${
+    isActive ? 'bg-white text-slate-900 font-semibold shadow' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+  }`;
+
 export default function Layout() {
   const { user, logout } = useAuth();
+  const links = [
+    ['/orders', 'Orders'],
+    ['/invoices', 'Invoices'],
+    ['/payments', 'Payments'],
+    ['/reconciliation', 'Reconciliation'],
+    ['/logs', 'Logs'],
+    ...(user.role === 'platform_admin' ? [['/organizations', 'Organisations']] : []),
+    ...(user.role === 'customer_admin' ? [['/team', 'Team']] : [])
+  ];
+
   return (
     <div>
-      <nav className="bg-slate-900 text-white p-4 flex flex-wrap gap-4">
-        <b>FuelON Portal</b>
-        <NavLink to="/orders">Orders</NavLink>
-        <NavLink to="/invoices">Invoices</NavLink>
-        <NavLink to="/payments">Payments</NavLink>
-        <NavLink to="/reconciliation">Reconciliation</NavLink>
-        <NavLink to="/logs">Logs</NavLink>
-        {user.role === 'platform_admin' && <NavLink to="/organizations">Organisations</NavLink>}
-        {user.role === 'customer_admin' && <NavLink to="/team">Team</NavLink>}
-        <button className="ml-auto cursor-pointer" onClick={logout}>{user.name} · Logout</button>
+      <nav className="sticky top-0 z-10 bg-slate-900 text-white shadow-lg">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2">
+          <span className="text-lg font-bold mr-4">⛽ FuelON <span className="text-indigo-400">Portal</span></span>
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={to} className={linkClass}>{label}</NavLink>
+          ))}
+          <div className="ml-auto flex items-center gap-3">
+            <span className="w-8 h-8 rounded-full bg-indigo-500 grid place-items-center font-bold">
+              {user.name[0].toUpperCase()}
+            </span>
+            <span className="text-sm">{user.name}</span>
+            <button className="text-sm text-slate-300 hover:text-red-300 cursor-pointer" onClick={logout}>Logout</button>
+          </div>
+        </div>
       </nav>
-      <main className="max-w-5xl mx-auto p-4"><Outlet /></main>
+      <main className="max-w-6xl mx-auto p-4 pt-6"><Outlet /></main>
     </div>
   );
 }

@@ -1,7 +1,60 @@
 @import "tailwindcss";
 
-body { @apply bg-slate-50 text-slate-800; }
-.input { @apply border border-slate-300 rounded px-3 py-2 bg-white; }
-.btn { @apply bg-blue-600 text-white rounded px-4 py-2 cursor-pointer hover:bg-blue-700; }
-.card { @apply bg-white rounded-lg shadow p-4 mb-4 overflow-x-auto; }
-th, td { @apply text-left p-2 border-b border-slate-200; }
+/* Theme colours: the indigo and blue classes in your pages now show as teal */
+@theme {
+  --color-indigo-100: #ccfbf1;
+  --color-indigo-400: #2dd4bf;
+  --color-indigo-500: #14b8a6;
+  --color-indigo-950: #042f2e;
+  --color-blue-600: #0d9488;
+  --color-blue-700: #0f766e;
+  --color-blue-900: #134e4a;
+  --color-slate-900: #0f2a2a;
+}
+
+body {
+  @apply text-slate-800 min-h-screen;
+  background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 320px);
+  background-color: #f8fafc;
+}
+
+@layer components {
+  .card {
+    @apply bg-white/90 rounded-2xl border border-slate-200 shadow-sm p-5 mb-5 overflow-x-auto;
+    animation: rise 0.45s ease backwards;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .card:hover { @apply shadow-lg; }
+
+  .grid > .card:hover { transform: translateY(-4px); }
+  .grid > .card { border-top: 4px solid #0d9488; }
+  .grid > .card:nth-child(2) { border-top-color: #0891b2; animation-delay: 0.07s; }
+  .grid > .card:nth-child(3) { border-top-color: #16a34a; animation-delay: 0.14s; }
+  .grid > .card:nth-child(4) { border-top-color: #f59e0b; animation-delay: 0.21s; }
+
+  .input {
+    @apply border border-slate-300 rounded-lg px-3 py-2 bg-white outline-none transition;
+  }
+  .input:focus { @apply border-indigo-500 ring-4 ring-indigo-100; }
+
+  .btn {
+    @apply text-white font-medium rounded-lg px-4 py-2 cursor-pointer shadow-md transition;
+    background: linear-gradient(90deg, #0f766e, #059669);
+  }
+  .btn:hover:not(:disabled) { @apply shadow-lg brightness-110; transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { @apply cursor-not-allowed; }
+}
+
+th { @apply text-left text-xs uppercase tracking-wide text-slate-500 bg-slate-50 p-3; }
+td { @apply text-left p-3 border-b border-slate-100; }
+tbody tr { transition: background-color 0.2s; }
+tbody tr:hover { background-color: #ecfdf5; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
