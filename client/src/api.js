@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api' });
+// Live build uses Render; your laptop uses the local server
+const baseURL = import.meta.env.PROD
+  ? 'https://fuelon.onrender.com/api'
+  : 'http://localhost:5000/api';
+
+const api = axios.create({ baseURL });
 
 const emit = (detail) => window.dispatchEvent(new CustomEvent('api-status', { detail }));
 const isAction = (config) =>
