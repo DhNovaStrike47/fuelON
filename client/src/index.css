@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+body { @apply bg-slate-50 text-slate-800; }
+.input { @apply border border-slate-300 rounded px-3 py-2 bg-white; }
+.btn { @apply bg-blue-600 text-white rounded px-4 py-2 cursor-pointer hover:bg-blue-700; }
+.card { @apply bg-white rounded-lg shadow p-4 mb-4 overflow-x-auto; }
+th, td { @apply text-left p-2 border-b border-slate-200; }
