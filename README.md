@@ -5,7 +5,7 @@ A MERN portal where organisations place orders, generate invoices, record paymen
 - **Live app:** https://fuelon-beige.vercel.app/
 - **API:** https://fuelon.onrender.com (free tier: the first request can take about a minute)
 - **GitHub:** https://github.com/DhNovaStrike47/fuelON
-- **Demo video (up to 2 min):** _add link_
+- **Demo video (up to 2 min):** https://drive.google.com/file/d/13DwmT9YrS4WsLLme18QX9yla1z8ETc7R/view
 
 ## Screenshots
 
