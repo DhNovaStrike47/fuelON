@@ -2,10 +2,27 @@
 
 A MERN portal where organisations place orders, generate invoices, record payments and reconcile balances, with role-based access.
 
-- **Live app:** https://fuel-on-eosin.vercel.app
+- **Live app:** https://fuelon-beige.vercel.app/
 - **API:** https://fuelon.onrender.com (free tier: the first request can take about a minute)
 - **GitHub:** https://github.com/DhNovaStrike47/fuelON
 - **Demo video (up to 2 min):** _add link_
+
+## Screenshots
+
+### Login
+![Login page](screenshots/login.png)
+
+### Orders
+![Orders page](screenshots/orders.png)
+
+### Payments
+![Payments page](screenshots/payments.png)
+
+### Reconciliation
+![Reconciliation page](screenshots/reconciliation.png)
+
+### Notification and audit logs
+![Logs page](screenshots/logs.png)
 
 ## Features
 - **Roles:** Platform Admin, Customer Admin and Team Member
