@@ -16,6 +16,15 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false));
   }, []);
 
+  // Reload this tab if the login changes in another tab
+  useEffect(() => {
+    const sync = (e) => {
+      if (e.key === 'token' || e.key === null) window.location.reload();
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
   const login = async (email, password) => {
     const { data } = await api.post('/auth/login', { email, password });
     localStorage.setItem('token', data.token);

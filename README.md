@@ -2,8 +2,9 @@
 
 A MERN portal where organisations place orders, generate invoices, record payments and reconcile balances, with role-based access.
 
-- **Live app:** _add Vercel link_
-- **API:** _add Render link_
+- **Live app:** https://fuel-on-eosin.vercel.app
+- **API:** https://fuelon.onrender.com (free tier: the first request can take about a minute)
+- **GitHub:** https://github.com/DhNovaStrike47/fuelON
 - **Demo video (up to 2 min):** _add link_
 
 ## Features
@@ -51,9 +52,14 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. For deployment, set `VITE_API_URL` to the backend URL followed by `/api`.
+Open http://localhost:5173. ## Deployment
+- **Backend (Render):** root `server`, build `npm install`, start `node seed.js && node server.js`, with the variables above set in the dashboard.
+- **Frontend (Vercel):** root `client`, preset Vite. The production API URL is set in `client/src/api.js`, and `client/vercel.json` handles page refreshes.
+- **Database:** MongoDB Atlas.
 
 ## How to use
+Test logins are shared by email.
+
 1. Log in as Platform Admin and create an organisation with its Customer Admin.
 2. Log in as the Customer Admin, add team members and grant permissions.
 3. Place an order, approve it and create the invoice.
